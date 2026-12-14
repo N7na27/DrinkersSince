@@ -89,8 +89,9 @@ section{box-sizing:border-box;padding:96px;background:var(--dark)}
 @keyframes flip-show{from{opacity:0}}
 
 /* thank-you (Figma frames "Thank you" -> "Thank you2"): the fossil slides in from the left, then the title and wordmark slide in after it */
-.ty-fossil{position:absolute;left:0;top:0;width:582px;height:1080px;animation:ty-fossil 1300ms cubic-bezier(0.22,0.7,0.2,1) 400ms both}
+.ty-base{animation:fadein 1600ms ease-in-out both}
+.ty-fossil{position:absolute;left:0;top:0;width:582px;height:1080px;animation:ty-fossil 1300ms cubic-bezier(0.22,0.7,0.2,1) 1300ms both}
 @keyframes ty-fossil{from{transform:translateX(-1114px)}}
-.ty-title{position:absolute;left:161px;top:589px;width:1003px;height:159px;animation:ty-in 1100ms cubic-bezier(0.22,0.7,0.2,1) 1100ms both}
-.ty-logo{position:absolute;left:166px;top:818px;width:424px;height:104px;animation:ty-in 1100ms cubic-bezier(0.22,0.7,0.2,1) 1300ms both}
+.ty-title{position:absolute;left:161px;top:589px;width:1003px;height:159px;animation:ty-in 1100ms cubic-bezier(0.22,0.7,0.2,1) 2000ms both}
+.ty-logo{position:absolute;left:166px;top:818px;width:424px;height:104px;animation:ty-in 1100ms cubic-bezier(0.22,0.7,0.2,1) 2200ms both}
 @keyframes ty-in{from{transform:translateX(-1500px)}}
