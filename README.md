@@ -28,4 +28,3 @@ The files in `deck-source/` are a snapshot of it, for reading, reviewing, and pr
 `docs/` is a standalone copy of the deck that plays in any browser (arrow keys or click to advance, F for full screen).
 Rebuild it after changing `deck-source/` with `python3 docs/build.py`.
 Once GitHub Pages is on (Settings → Pages → branch `main`, folder `/docs`) it is at https://n7na27.github.io/DrinkersSince/.
-Slide 3's film (`deck-assets/film-1.mp4` and `film-1-still.jpg`) is not in the repo yet: add those two files and rebuild.
