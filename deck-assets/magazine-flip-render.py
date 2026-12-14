@@ -37,11 +37,13 @@ s89 = spread("8 9.png", (33, 54, 3120, 2112))
 L = lambda p: gutter(p, 'right')
 R = lambda p: gutter(p, 'left')
 # (front: shown on the right before turning, back: shown on the left after), and what lies under it on the right
-sheets = [(cover, L(s1[0])), (R(s1[1]), L(s2[0])), (R(s2[1]), L(s45[0])), (R(s45[1]), L(s67[0])), (R(s67[1]), L(s89[0]))]
-under = [R(s1[1]), R(s2[1]), R(s45[1]), R(s67[1]), R(s89[1])]
-stiff = [0.35, 1, 1, 1, 1]       # the cover is stiffer than the paper pages
+last = np.asarray(load("Last.png", (35, 0, 742, 942)).resize((PW, PH), Image.LANCZOS))
+# the last turn closes the magazine: pages 8-9's right half and the back cover go over together, showing the back cover
+sheets = [(cover, L(s1[0])), (R(s1[1]), L(s2[0])), (R(s2[1]), L(s45[0])), (R(s45[1]), L(s67[0])), (R(s67[1]), L(s89[0])), (R(s89[1]), last)]
+under = [R(s1[1]), R(s2[1]), R(s45[1]), R(s67[1]), R(s89[1]), None]
+stiff = [0.3, 1, 1, 1, 1, 0.3]       # the covers are stiffer than the paper pages
 
-HOLD0, FLIP, HOLD, END = 0.5, 0.95, 0.75, 1.3
+HOLD0, FLIP, HOLD, END = 0.45, 0.9, 0.6, 1.0
 starts = [HOLD0 + i * (FLIP + HOLD) for i in range(len(sheets))]
 TOTAL = starts[-1] + FLIP + END
 
@@ -60,9 +62,10 @@ US = np.arange(0, PW, 0.5)       # sample the page every half pixel along its wi
 def draw_page(canvas, img_front, img_back, spine, p, k):
     """Draw a soft page turning from right (p=0) to left (p=1): the free edge leads and the paper bends."""
     th = ease(p) * math.pi
-    bend = k * 1.25 * math.sin(math.pi * p)
+    # soft paper: the free edge leads and the sheet rolls over in a deep curve that relaxes as it lands
+    bend = k * 2.6 * math.sin(math.pi * p) ** 0.85
     t = US / PW
-    phi = np.clip(th + bend * t ** 1.6 - bend * 0.55 * t, 0, math.pi)
+    phi = np.clip(th + bend * (t ** 1.35 - 0.45 * t), 0, math.pi)
     du = 0.5
     x = spine + np.cumsum(np.cos(phi)) * du
     z = np.cumsum(np.sin(phi)) * du
@@ -102,18 +105,24 @@ def frame(t):
         off = -PW / 2 * (1 - ease(p))
     elif turned == 0:
         off = -PW / 2
+    elif active == len(sheets) - 1:
+        off = PW / 2 * ease(p)
+    elif turned == len(sheets):
+        off = PW / 2
     else:
         off = 0
     spine = SPINE + off
     lx = spine - PW if turned > 0 else spine
-    canvas = bg * (1 - 0.85 * book_shadow(lx, spine + PW))
+    rx = spine if turned == len(sheets) else spine + PW
+    canvas = bg * (1 - 0.85 * book_shadow(lx, rx))
     if turned > 0:
         x0 = int(round(spine - PW)); canvas[TOP:TOP + PH, x0:x0 + PW] = sheets[turned - 1][1]
     if active is not None:
-        x0 = int(round(spine)); canvas[TOP:TOP + PH, x0:x0 + PW] = under[active]
+        if under[active] is not None:
+            x0 = int(round(spine)); canvas[TOP:TOP + PH, x0:x0 + PW] = under[active]
         # soft shadow the lifting page casts on the page below
         q = ease(p)
-        if q < 0.6:
+        if q < 0.6 and under[active] is not None:
             xs = np.arange(W) - spine
             reach = PW * (1 - q / 0.6)
             sh = 0.30 * math.sin(math.pi * min(1, q / 0.6)) * np.clip(1 - np.abs(xs - reach) / 220, 0, 1) * (xs >= 0) * (xs <= PW)
@@ -121,16 +130,14 @@ def frame(t):
         draw_page(canvas, sheets[active][0], sheets[active][1], spine, p, stiff[active])
     elif turned < len(sheets):
         x0 = int(round(spine)); canvas[TOP:TOP + PH, x0:x0 + PW] = sheets[turned][0]
-    else:
-        x0 = int(round(spine)); canvas[TOP:TOP + PH, x0:x0 + PW] = under[-1]
     return Image.fromarray(canvas.clip(0, 255).astype(np.uint8))
 
 if PREVIEW and PREVIEW.startswith("TEST:"):
     import time
     d = PREVIEW[5:]; t0 = time.time()
-    ts = [0.6, starts[0] + 0.3 * FLIP, starts[0] + 0.55 * FLIP, starts[1] + 0.2 * FLIP, starts[1] + 0.45 * FLIP, starts[1] + 0.7 * FLIP, starts[2] + 0.5 * FLIP, TOTAL - 0.1]
+    ts = [starts[1] + 0.1 * FLIP, starts[1] + 0.3 * FLIP, starts[0] + 0.55 * FLIP, starts[1] + 0.2 * FLIP, starts[1] + 0.45 * FLIP, starts[1] + 0.7 * FLIP, starts[2] + 0.5 * FLIP, starts[5] + 0.5 * FLIP, TOTAL - 0.1]
     ims = [frame(t).resize((640, 360)) for t in ts]
-    c = Image.new("RGB", (1280, 360 * 4))
+    c = Image.new("RGB", (1280, 360 * 5))
     for i, im in enumerate(ims):
         c.paste(im, ((i % 2) * 640, (i // 2) * 360))
     c.save(d + "/test.png"); print("per frame", (time.time() - t0) / len(ts), "total", TOTAL)

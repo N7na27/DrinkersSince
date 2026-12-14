@@ -72,7 +72,7 @@ section{box-sizing:border-box;padding:96px;background:var(--dark)}
 /* cover exit (Figma "Slide Cover" frames 1-3): starts on the title cover, then the wordmark and credits slide off left, the bottle slides off right, the fossil stays */
 .cover-exit{padding:0;background:#130301}
 .exit-word{position:absolute;left:106px;top:96px;width:1476px;height:603px;transform:translateX(-1720px);animation:exit-slide 1200ms cubic-bezier(0.65,0,0.35,1) 200ms both}
-.exit-credits{position:absolute;left:106px;top:899px;width:968px;height:72px;transform:translateX(-1120px);animation:exit-slide 1200ms cubic-bezier(0.65,0,0.35,1) 200ms both}
+.exit-credits{position:absolute;left:107px;top:909px;width:968px;height:72px;transform:translateX(-1120px);animation:exit-slide 1200ms cubic-bezier(0.65,0,0.35,1) 200ms both}
 .exit-bottle{position:absolute;left:1278px;top:18px;width:489px;height:1043px;transform:translateX(700px);animation:exit-slide 1200ms cubic-bezier(0.65,0,0.35,1) 200ms both}
 @keyframes exit-slide{from{transform:translateX(0px)}}
 
