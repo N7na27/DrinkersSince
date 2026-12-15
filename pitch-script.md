@@ -25,7 +25,7 @@ Talk over the films. Turn their volume down so they don't fight your voice.
 
 *(CLICK when it ends)*
 
-**5 · The magazine flips through** *(10 s)*
+**5 · The magazine flips through** *(6.5 s)*
 > "We tell that story in our own magazine: where the water came from, how the bottle was made, and who drank it before you."
 
 *(CLICK)*
