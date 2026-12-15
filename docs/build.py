@@ -177,9 +177,7 @@ x-icon{display:block}
     restart(next);
     videos(next).forEach(function(v){
       v.pause(); v.currentTime=0; v.dataset.played='0'; hint(v,false);
-      if(v.dataset.start==='click'){
-        timers.push(setTimeout(function(){hint(v,true);}, 1400));
-      } else {
+      if(v.dataset.start!=='click'){
         timers.push(setTimeout(function(){play(v);}, parseFloat(v.dataset.delay)*1000));
       }
     });
