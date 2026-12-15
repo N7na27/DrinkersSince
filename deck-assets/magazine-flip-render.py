@@ -37,7 +37,7 @@ s89 = spread("8 9.png", (33, 54, 3120, 2112))
 L = lambda p: gutter(p, 'right')
 R = lambda p: gutter(p, 'left')
 # (front: shown on the right before turning, back: shown on the left after), and what lies under it on the right
-last = np.asarray(load("Last.png", (35, 0, 742, 942)).resize((PW, PH), Image.LANCZOS))
+last = np.asarray(load("Last.png", (38, 30, 740, 939)).resize((PW, PH), Image.LANCZOS))
 # the last turn closes the magazine: pages 8-9's right half and the back cover go over together, showing the back cover
 sheets = [(cover, L(s1[0])), (R(s1[1]), L(s2[0])), (R(s2[1]), L(s45[0])), (R(s45[1]), L(s67[0])), (R(s67[1]), L(s89[0])), (R(s89[1]), last)]
 under = [R(s1[1]), R(s2[1]), R(s45[1]), R(s67[1]), R(s89[1]), None]
@@ -113,7 +113,7 @@ def frame(t):
         off = 0
     spine = SPINE + off
     lx = spine - PW if turned > 0 else spine
-    rx = spine if turned == len(sheets) else spine + PW
+    rx = spine if (turned == len(sheets) or active == len(sheets) - 1) else spine + PW
     canvas = bg * (1 - 0.85 * book_shadow(lx, rx))
     if turned > 0:
         x0 = int(round(spine - PW)); canvas[TOP:TOP + PH, x0:x0 + PW] = sheets[turned - 1][1]
