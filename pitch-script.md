@@ -20,7 +20,7 @@ Talk over the films. Turn their volume down so they don't fight your voice.
 
 *(CLICK when it ends, CLICK to start film 2)*
 
-**4 · Film 2: Cleopatra** *(20 s)*
+**4 · Film 2: Drinkers Since** *(10 s)*
 > "Cleopatra drank from the same water cycle you do. She just didn't have the bottle. Every Drinkers Since bottle connects you to a legend who drank it first. You're not drinking water. You're drinking **the story**."
 
 *(CLICK when it ends)*

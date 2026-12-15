@@ -37,8 +37,8 @@ BLOBS = {
     "a4841c0755423887d78650c726393fbb": "film-1.mp4",
     "fc663560764e21149b3b3e82f80bf46b": "cap-twist-still.png",
     "f5bdccfd895923290650b14d0fb29a92": "cap-twist.mp4",
-    "6fa9f611fe1dc06beb57e64fa9ec37f0": "film-2-still.jpg",
-    "6c782e85e307171d75fb4c0d8d0642b7": "film-2.mp4",
+    "d93ecfd106f33f9142346632ce139517": "film-2-still.jpg",
+    "29cf66f13d890f0a0bf666fd70f475fe": "film-2.mp4",
 }
 # the magazine video and its still change whenever it is re-rendered; match them by role, not id
 MAGAZINE = {"video": "magazine-flip.mp4", "still": "magazine-flip-still.png"}
