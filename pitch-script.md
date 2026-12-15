@@ -15,7 +15,7 @@ Talk over the films. Turn their volume down so they don't fight your voice.
 
 *(CLICK, the title slides away, CLICK to start film 1)*
 
-**3 · Film 1: 1329** *(22 s; let the first and last few seconds play)*
+**3 · Film 1: 1329** *(15 s; let the first and last few seconds play)*
 > "Our bottle is built like an artifact: copper, fossil, pulled out of time. Watch the clock. **1329.** Someone drank this exact water nearly 700 years ago. Recycled water isn't second-hand. It's **the oldest luxury on Earth**."
 
 *(CLICK when it ends, CLICK to start film 2)*
